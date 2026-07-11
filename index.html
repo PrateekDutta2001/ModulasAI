@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("modulasai.theme");
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Modulas.AI — explore AI use cases and get actionable implementation blueprints." />
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Modulas.AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="Modulas.AI home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="currentColor" opacity="0.9"/>
+            <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Modulas.AI</span>
+          <span class="brand-tag">AI implementation blueprints</span>
+        </span>
+      </a>
+
+      <div class="header-actions-wrap">
+        <nav class="header-actions desktop-nav" aria-label="Primary">
+          <nav class="header-links" aria-label="Sections">
+            <a class="text-btn" href="#/explore">Explore</a>
+            <a class="text-btn" href="#/paths">Paths</a>
+          </nav>
+          <button type="button" class="icon-btn" id="btn-surprise" title="Surprise me" aria-label="Open a random use case">
+            <i data-lucide="shuffle"></i>
+          </button>
+          <button type="button" class="icon-btn" id="btn-glossary" title="Glossary" aria-label="Open AI glossary">
+            <i data-lucide="book-open"></i>
+          </button>
+          <button type="button" class="icon-btn" id="btn-theme" title="Switch to dark mode" aria-label="Switch to dark mode">
+            <i data-lucide="sun" class="icon-light"></i>
+            <i data-lucide="moon" class="icon-dark"></i>
+          </button>
+          <a class="text-btn" href="#/saved" id="nav-saved">
+            <i data-lucide="bookmark"></i>
+            <span class="btn-label">Saved</span>
+            <span class="badge" id="saved-count" hidden>0</span>
+          </a>
+          <a class="text-btn" href="#/compare" id="nav-compare">
+            <i data-lucide="columns-2"></i>
+            <span class="btn-label">Compare</span>
+            <span class="badge" id="compare-count" hidden>0</span>
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          class="icon-btn header-menu-btn"
+          id="btn-menu"
+          title="More options"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="header-menu-panel"
+          aria-haspopup="true"
+        >
+          <i data-lucide="ellipsis-vertical"></i>
+        </button>
+
+        <div id="header-menu-panel" class="header-menu-panel" hidden role="menu" aria-label="Site menu">
+          <div class="menu-section">
+            <p class="menu-section-label">Navigate</p>
+            <a class="menu-item" href="#/" role="menuitem">
+              <i data-lucide="home"></i>
+              <span>Home</span>
+            </a>
+            <a class="menu-item" href="#/explore" role="menuitem">
+              <i data-lucide="compass"></i>
+              <span>Explore</span>
+            </a>
+            <a class="menu-item" href="#/paths" role="menuitem">
+              <i data-lucide="route"></i>
+              <span>Learning Paths</span>
+            </a>
+            <a class="menu-item" href="#/recent" role="menuitem">
+              <i data-lucide="history"></i>
+              <span>Recently Viewed</span>
+            </a>
+          </div>
+          <div class="menu-section">
+            <p class="menu-section-label">Tools</p>
+            <button type="button" class="menu-item" id="menu-surprise" role="menuitem">
+              <i data-lucide="shuffle"></i>
+              <span>Surprise me</span>
+            </button>
+            <button type="button" class="menu-item" id="menu-glossary" role="menuitem">
+              <i data-lucide="book-open"></i>
+              <span>Glossary</span>
+            </button>
+            <button type="button" class="menu-item" id="menu-theme" role="menuitem">
+              <i data-lucide="sun" class="icon-light"></i>
+              <i data-lucide="moon" class="icon-dark"></i>
+              <span class="menu-theme-label">Dark mode</span>
+            </button>
+          </div>
+          <div class="menu-section">
+            <p class="menu-section-label">Your list</p>
+            <a class="menu-item" href="#/saved" id="menu-saved" role="menuitem">
+              <i data-lucide="bookmark"></i>
+              <span>Saved</span>
+              <span class="badge menu-badge" id="menu-saved-count" hidden>0</span>
+            </a>
+            <a class="menu-item" href="#/compare" id="menu-compare" role="menuitem">
+              <i data-lucide="columns-2"></i>
+              <span>Compare</span>
+              <span class="badge menu-badge" id="menu-compare-count" hidden>0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-search-row">
+      <div class="header-search" role="search">
+        <label class="sr-only" for="global-search">Search use cases</label>
+        <div class="search-wrap">
+          <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+          <input
+            id="global-search"
+            type="search"
+            placeholder="Search use cases, tags, domains…"
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-controls="search-suggestions"
+            aria-expanded="false"
+            enterkeyhint="search"
+          />
+          <kbd class="search-hint desktop-only" aria-hidden="true">/</kbd>
+        </div>
+        <ul id="search-suggestions" class="search-suggestions" role="listbox" hidden></ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1" aria-busy="true">
+    <div class="skeleton-grid" aria-label="Loading catalog">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </div>
+  </main>
+
+  <aside id="glossary-panel" class="drawer" hidden aria-labelledby="glossary-title" role="dialog" aria-modal="true">
+    <div class="drawer-backdrop" data-close-glossary></div>
+    <div class="drawer-panel">
+      <header class="drawer-header">
+        <h2 id="glossary-title">AI Glossary</h2>
+        <button type="button" class="icon-btn" data-close-glossary aria-label="Close glossary">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+      <div class="drawer-body" id="glossary-body"></div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <p class="footer-copyright">© 2026 <a href="https://prateekdutta2001.github.io/PrateekDutta.in/" target="_blank" rel="noopener noreferrer">PRATEEK DUTTA</a>. This work is licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0).</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/dataLoader.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
